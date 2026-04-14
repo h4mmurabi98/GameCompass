@@ -1,0 +1,91 @@
+# .gitlab-ci.yml
+stages:
+  - install
+  - build
+  - test
+  - docs          #  ➕ neu
+  - deploy        #  ➕ neu
+
+############################################################
+# 1) Install dependencies (unverändert)
+############################################################
+install-deps:
+  stage: install
+  image: node:20
+  script:
+    - echo "📁 Installing frontend dependencies..."
+    - cd frontend && npm ci
+    - cd ..
+    - echo "📁 Installing backend dependencies..."
+    - cd Backend || (echo "❌ Ordner 'Backend' nicht gefunden!" && exit 1)
+    - npm ci
+  artifacts:
+    expire_in: 1 hour
+    when: on_failure
+
+############################################################
+# 2) Build frontend (unverändert)
+############################################################
+build-frontend:
+  stage: build
+  image: node:20
+  script:
+    - cd frontend
+    - npm ci
+    - npm run build
+  artifacts:
+    paths:
+      - frontend/dist/
+
+############################################################
+# 3) Test backend (unverändert)
+############################################################
+test-backend:
+  stage: test
+  image: node:20
+  services:
+    - name: mongo:latest
+      alias: mongo
+  variables:
+    MONGO_URI: "mongodb://mongo:27017/GameCompassTest"
+  script:
+    - cd Backend || (echo "❌ Ordner 'Backend' nicht gefunden!" && exit 1)
+    - npm ci
+    - npm test
+  artifacts:
+    paths:
+      - Backend/coverage/
+
+############################################################
+# 4) Generate Swagger/Redoc docs  ➜  legt HTML in docs/
+############################################################
+generate-docs:
+  stage: docs
+  image: node:20              # Node reicht, weil redoc-cli ein NPM‑Pkg ist
+  script:
+    - echo "📚 Generating HTML docs from openapi.yaml ..."
+    - npm install -g redoc-cli
+    # Falls du schon ein eigenes index.html hast, lösche die nächste Zeile
+    - redoc-cli bundle docs/openapi.yaml -o docs/index.html
+  artifacts:
+    paths:
+      - docs/
+    expire_in: 1 hour
+
+############################################################
+# 5) Publish to GitLab Pages
+############################################################
+pages:
+  stage: deploy
+  image: node:20
+  dependencies:
+    - generate-docs          # holt das docs‑Artefakt
+  script:
+    - echo "🚀 Deploying Swagger docs to GitLab Pages ..."
+    - mkdir -p public
+    - cp -r docs/* public/
+  artifacts:
+    paths:
+      - public
+  only:
+    - main                    # oder dein Default‑Branch

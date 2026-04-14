@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment files (contain secrets - never commit these)
+.env
+.env.local
+.env.*.local
+
+# TypeScript incremental build
+*.tsbuildinfo
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Coverage
+coverage/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Claude Code memory
+.claude/
+
+# Temporary
+tmp/
+temp/
+dump/
+data/
+
+# SSL private keys (generate locally, never commit)
+**/cert/private.key

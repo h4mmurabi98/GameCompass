@@ -1,0 +1,1063 @@
+openapi: 3.0.0
+info:
+  title: GameCompass
+  description: API Dokumentation für unsere Seite GameCompass
+  version: 1.0.0
+servers:
+  - url: http://localhost:3000
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+          example: "60f7c2b8e1d2c8a1b8e1d2c8"
+        username:
+          type: string
+          example: "maxmustermann"
+        email:
+          type: string
+          example: "max@example.com"
+        role:
+          type: string
+          enum: [admin, buyer]
+          example: "buyer"
+        profileImage:
+          type: string
+          example: "https://example.com/avatar.png"
+    UserCreate:
+      type: object
+      required:
+        - username
+        - email
+        - password
+      properties:
+        username:
+          type: string
+          example: "maxmustermann"
+        email:
+          type: string
+          example: "max@example.com"
+        password:
+          type: string
+          example: "secret123"
+        role:
+          type: string
+          enum: [admin, buyer]
+          example: "buyer"
+        profileImage:
+          type: string
+          example: "https://example.com/avatar.png"
+    UserUpdate:
+      type: object
+      required:
+        - id
+      properties:
+        id:
+          type: string
+          example: "60f7c2b8e1d2c8a1b8e1d2c8"
+        username:
+          type: string
+          example: "maxmustermann"
+        email:
+          type: string
+          example: "max@example.com"
+        password:
+          type: string
+          example: "secret123"
+        role:
+          type: string
+          enum: [admin, buyer]
+          example: "buyer"
+        profileImage:
+          type: string
+          example: "https://example.com/avatar.png"
+    Offer:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Die eindeutige ID des Angebots
+          example: "64a1b2c3d4e5f6a7b8c9d0e1"
+        game:
+          type: string
+          description: Die ID des Spiels, auf das sich das Angebot bezieht
+          example: "60f7c2b8e1d2c8a1b8e1d2c8"
+        seller:
+          type: string
+          description: Die ID des Verkäufers (Benutzer)
+          example: "60f7c2b8e1d2c8a1b8e1d2c9"
+        price:
+          type: number
+          description: Preis des Angebots in Euro
+          example: 29.99
+        condition:
+          type: string
+          description: Zustand des Spiels
+          enum: [new, used]
+          example: "used"
+        createdAt:
+          type: string
+          format: date-time
+          description: Erstellungsdatum des Angebots
+          example: "2025-07-08T12:34:56.789Z"
+        updatedAt:
+          type: string
+          format: date-time
+          description: Letztes Änderungsdatum des Angebots
+          example: "2025-07-08T12:34:56.789Z"
+    OfferCreate:
+      type: object
+      required:
+        - game
+        - seller
+        - price
+        - condition
+      properties:
+        game:
+          type: string
+          description: Die ID des Spiels
+          example: "60f7c2b8e1d2c8a1b8e1d2c8"
+        seller:
+          type: string
+          description: Die ID des Verkäufers (Benutzer)
+          example: "60f7c2b8e1d2c8a1b8e1d2c9"
+        price:
+          type: number
+          description: Preis des Angebots
+          example: 29.99
+        condition:
+          type: string
+          description: Zustand des Spiels
+          enum: [new, used]
+          example: "new"
+    Spiel:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Die eindeutige ID des Spiels
+          example: "60f7c2b8e1d2c8a1b8e1d2c8"
+        name:
+          type: string
+          description: Name des Spiels
+          example: "The Witcher 3"
+        description:
+          type: string
+          description: Beschreibung des Spiels
+          example: "Ein episches Rollenspiel in einer offenen Welt."
+        price:
+          type: number
+          description: Preis des Spiels in Euro
+          example: 49.99
+        released:
+          type: string
+          format: date
+          description: Veröffentlichungsdatum
+          example: "2015-05-19"
+        developer:
+          type: string
+          description: Entwicklerstudio
+          example: "CD Projekt Red"
+        availability:
+          type: boolean
+          description: Gibt an, ob das Spiel verfügbar ist
+          example: true
+        background_image:
+          type: string
+          description: URL zum Hintergrundbild
+          example: "https://example.com/image.jpg"
+        rating:
+          type: number
+          description: Bewertung des Spiels (0-10)
+          example: 9.5
+        genres:
+          type: array
+          description: Liste der Genres
+          items:
+            type: object
+            properties:
+              id:
+                type: integer
+                example: 1
+              name:
+                type: string
+                example: "RPG"
+        platforms:
+          type: array
+          description: Verfügbare Plattformen
+          items:
+            type: object
+            properties:
+              platform:
+                type: object
+                properties:
+                  name:
+                    type: string
+                    example: "PC"
+    SpielCreate:
+      type: object
+      required:
+        - name
+        - description
+        - price
+        - background_image
+        - rating
+        - genres
+        - platforms
+      properties:
+        name:
+          type: string
+          description: Name des Spiels
+          example: "The Witcher 3"
+        description:
+          type: string
+          description: Beschreibung des Spiels
+          example: "Ein episches Rollenspiel in einer offenen Welt."
+        price:
+          type: number
+          description: Preis des Spiels in Euro
+          example: 49.99
+        released:
+          type: string
+          format: date
+          description: Veröffentlichungsdatum
+          example: "2015-05-19"
+        developer:
+          type: string
+          description: Entwicklerstudio
+          example: "CD Projekt Red"
+        availability:
+          type: boolean
+          description: Gibt an, ob das Spiel verfügbar ist
+          example: true
+        background_image:
+          type: string
+          description: URL zum Hintergrundbild
+          example: "https://example.com/image.jpg"
+        rating:
+          type: number
+          description: Bewertung des Spiels (0-10)
+          example: 9.5
+        genres:
+          type: array
+          description: Liste der Genres
+          items:
+            type: object
+            properties:
+              id:
+                type: integer
+                example: 1
+              name:
+                type: string
+                example: "RPG"
+        platforms:
+          type: array
+          description: Verfügbare Plattformen
+          items:
+            type: object
+            properties:
+              platform:
+                type: object
+                properties:
+                  name:
+                    type: string
+                    example: "PC"
+    GenreResource:
+      type: object
+      properties:
+        id:
+          type: string
+          example: "60c72b2f9e7e8e4a1c8d4f7e"
+        name:
+          type: string
+          example: "Fantasy"
+        description:
+          type: string
+          example: "Ein Genre voller Magie und fantastischer Welten."
+        createdAt:
+          type: string
+          format: date-time
+          example: "2023-01-01T12:00:00Z"
+        popularity:
+          type: integer
+          example: 10
+    CartItem:
+      type: object
+      properties:
+        gameId:
+          type: string
+          example: "60f7c2b8e1d2c8a1b8e1d2c8"
+        name:
+          type: string
+          example: "The Witcher 3"
+        price:
+          type: number
+          example: 49.99
+        quantity:
+          type: integer
+          example: 2
+        background_image:
+          type: string
+          example: "https://example.com/image.jpg"
+    Cart:
+      type: object
+      properties:
+        userId:
+          type: string
+          example: "60f7c2b8e1d2c8a1b8e1d2c8"
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CartItem'
+        updatedAt:
+          type: string
+          format: date-time
+          example: "2025-07-19T15:30:00Z"
+        createdAt:
+          type: string
+          format: date-time
+          example: "2025-07-01T10:00:00Z"
+    BuyerResource:
+      type: object
+      properties:
+        id:
+          type: string
+          example: "64bfae28c41f9a6b8b7d2c90"
+        username:
+          type: string
+          example: "maxmustermann"
+        email:
+          type: string
+          format: email
+          example: "max@example.com"
+        role:
+          type: string
+          enum: [buyer]
+          example: "buyer"
+
+    BuyerCreate:
+      type: object
+      required:
+        - username
+        - email
+        - password
+      properties:
+        username:
+          type: string
+          example: "maxmustermann"
+        email:
+          type: string
+          format: email
+          example: "max@example.com"
+        password:
+          type: string
+          format: password
+          example: "secret123"
+
+    BuyerUpdate:
+      type: object
+      required:
+        - id
+        - username
+        - email
+      properties:
+        id:
+          type: string
+          example: "64bfae28c41f9a6b8b7d2c90"
+        username:
+          type: string
+          example: "maxmustermann"
+        email:
+          type: string
+          format: email
+          example: "max@example.com"
+        password:
+          type: string
+          format: password
+          example: "newPassword456"
+    
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+    optionalAuth:
+      type: http
+      scheme: bearer
+    
+
+paths:
+  /users:
+    get:
+      summary: Get all users
+      tags: [User]
+      responses:
+        '200':
+          description: List of users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/User'
+    post:
+      summary: Register a new user
+      tags: [User]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserCreate'
+      responses:
+        '201':
+          description: User created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+
+  /users/{id}:
+    get:
+      summary: Get user by ID
+      tags: [User]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: User found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '404':
+          description: User not found
+    put:
+      summary: Update user
+      tags: [User]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserUpdate'
+      responses:
+        '200':
+          description: User updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '404':
+          description: User not found
+    delete:
+      summary: Delete user
+      tags: [User]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: User deleted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '404':
+          description: User not found
+        
+  /offers:
+    get:
+      summary: Retrieve all offers
+      description: Returns a list of all offers. Optionally, offers can be filtered by game.
+      tags: [Offer]
+      parameters:
+        - name: gameId
+          in: query
+          required: false
+          description: Filter offers by game ID
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of all offers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Offer'
+    post:
+      summary: Create a new offer
+      description: Creates a new offer for a game.
+      tags: [Offer]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OfferCreate'
+      responses:
+        '201':
+          description: Offer successfully created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Offer'
+
+  /offers/{id}:
+    get:
+      summary: Retrieve offer by ID
+      description: Returns the offer data for the specified ID.
+      tags: [Offer]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the offer
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Offer found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Offer'
+        '404':
+          description: Offer not found
+    put:
+      summary: Update an offer
+      description: Updates the data of an existing offer.
+      tags: [Offer]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the offer
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OfferCreate'
+      responses:
+        '200':
+          description: Offer successfully updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Offer'
+        '404':
+          description: Offer not found
+    delete:
+      summary: Delete an offer
+      description: Deletes an offer by the specified ID.
+      tags: [Offer]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the offer
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Offer successfully deleted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Offer'
+        '404':
+          description: Offer not found
+          
+
+  /spiele:
+    get:
+      summary: Retrieve all games
+      description: Returns a list of all games.
+      tags: [Spiel]
+      responses:
+        '200':
+          description: List of all games
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Spiel'
+    post:
+      summary: Create a new game
+      description: Creates a new game with the provided data.
+      tags: [Spiel]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SpielCreate'
+      responses:
+        '201':
+          description: Game successfully created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Spiel'
+
+  /spiele/{id}:
+    get:
+      summary: Retrieve game by ID
+      description: Returns the game data for the specified ID.
+      tags: [Spiel]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the game
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Game found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Spiel'
+        '404':
+          description: Game not found
+
+    put:
+      summary: Update a game
+      description: Updates the data of an existing game.
+      tags: [Spiel]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the game
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SpielCreate'
+      responses:
+        '200':
+          description: Game successfully updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Spiel'
+        '404':
+          description: Game not found
+
+    delete:
+      summary: Delete a game
+      description: Deletes a game by the specified ID.
+      tags: [Spiel]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The ID of the game
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Game successfully deleted
+        '404':
+          description: Game not found
+          
+      paths:
+  /api/genre/alle:
+    get:
+      summary: Retrieve all genres
+      tags: [Genre]
+      security:
+        - optionalAuth: []
+      responses:
+        '200':
+          description: Erfolgreich alle Genres abgerufen
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/GenreResource'
+        '500':
+          description: Fehler beim Abrufen der Genres
+
+  /api/genre:
+    post:
+      summary: Create a new genre
+      tags: [Genre]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenreResource'
+      responses:
+        '201':
+          description: Genre erfolgreich erstellt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenreResource'
+        '400':
+          description: Fehlerhafte Eingabe oder Validierung fehlgeschlagen
+        '401':
+          description: Nicht authentifiziert
+        '403':
+          description: Keine Admin-Berechtigung
+
+    put:
+      summary: Update a genre
+      tags: [Genre]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenreResource'
+      responses:
+        '200':
+          description: Genre erfolgreich aktualisiert
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenreResource'
+        '400':
+          description: Fehlerhafte Anfrage
+        '401':
+          description: Nicht authentifiziert
+        '404':
+          description: Genre nicht gefunden
+
+  /api/genre/{id}:
+    get:
+      summary: Retrieve a genre by ID
+      tags: [Genre]
+      security:
+        - optionalAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: mongo-id
+      responses:
+        '200':
+          description: Genre erfolgreich abgerufen
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenreResource'
+        '400':
+          description: Ungültige ID
+        '404':
+          description: Genre nicht gefunden
+
+    delete:
+      summary: Delete a genre
+      tags: [Genre]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: mongo-id
+      responses:
+        '204':
+          description: Genre erfolgreich gelöscht
+        '400':
+          description: Fehlerhafte Anfrage
+        '404':
+          description: Genre konnte nicht gelöscht werden
+          
+  /api/cart:
+    get:
+      summary: Get the cart of the current user
+      tags: [Cart]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Liste der Warenkorb-Elemente
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CartItem'
+        '500':
+          description: Fehler beim Abrufen
+
+    post:
+      summary: Replace the cart with new items
+      tags: [Cart]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                items:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/CartItem'
+      responses:
+        '200':
+          description: Aktualisierter Warenkorb
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CartItem'
+        '500':
+          description: Fehler beim Aktualisieren
+
+  /api/cart/add:
+    post:
+      summary: Add a game
+      tags: [Cart]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [gameId]
+              properties:
+                gameId:
+                  type: string
+                  example: "60f7c2b8e1d2c8a1b8e1d2c8"
+                quantity:
+                  type: integer
+                  example: 1
+      responses:
+        '200':
+          description: Aktualisierter Warenkorb
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CartItem'
+        '404':
+          description: Spiel nicht gefunden
+
+  /api/cart/remove/{gameId}:
+    delete:
+      summary: Remove a game
+      tags: [Cart]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: gameId
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Aktualisierter Warenkorb
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CartItem'
+        '500':
+          description: Fehler beim Entfernen
+
+  /api/cart/update/{gameId}:
+    put:
+      summary: Update the amount of games
+      tags: [Cart]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: gameId
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                quantity:
+                  type: integer
+                  example: 2
+      responses:
+        '200':
+          description: Aktualisierter Warenkorb
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CartItem'
+        '400':
+          description: Ungültige Menge
+        '404':
+          description: Element nicht im Warenkorb gefunden
+
+  /api/cart/clear:
+    delete:
+      summary: Empty the cart
+      tags: [Cart]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Leerer Warenkorb
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CartItem'
+        '500':
+          description: Fehler beim Leeren
+  /api/buyers:
+    get:
+      tags:
+      - Buyer
+      summary: Retrieve all buyers
+      security:
+      - optionalAuth: []
+      responses:
+        '200':
+          description: "Liste aller K\xE4ufer"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/BuyerResource'
+    post:
+      tags:
+      - Buyer
+      summary: Create a new buyer
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BuyerCreate'
+      responses:
+        '201':
+          description: "K\xE4ufer erfolgreich erstellt"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BuyerResource'
+        '400':
+          description: "Ung\xFCltige Eingabedaten"
+  /api/buyers/{id}:
+    get:
+      tags:
+      - Buyer
+      summary: Retrieve a buyer by ID
+      security:
+      - optionalAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: "Gefundener K\xE4ufer"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BuyerResource'
+        '404':
+          description: "K\xE4ufer nicht gefunden"
+    put:
+      tags:
+      - Buyer
+      summary: Update a buyer
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BuyerUpdate'
+      responses:
+        '200':
+          description: "K\xE4ufer erfolgreich aktualisiert"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BuyerResource'
+        '400':
+          description: "Ung\xFCltige Eingabedaten"
+        '404':
+          description: "K\xE4ufer nicht gefunden"
+    delete:
+      tags:
+      - Buyer
+      summary: Delete a buyer
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '204':
+          description: "K\xE4ufer erfolgreich gel\xF6scht"
+        '404':
+          description: "K\xE4ufer nicht gefunden"
